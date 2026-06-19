@@ -77,11 +77,11 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, user, userRole }) => 
           description: "Welcome to MindWell. You can now start using the platform.",
         });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Sign up error:', error);
       toast({
         title: "Sign Up Failed",
-        description: error.message || "An error occurred during sign up.",
+        description: (error as Error).message || "An error occurred during sign up.",
         variant: "destructive",
       });
     } finally {
@@ -113,11 +113,11 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, user, userRole }) => 
         title: "Welcome Back!",
         description: "You have successfully signed in.",
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Sign in error:', error);
       toast({
         title: "Sign In Failed",
-        description: error.message || "Invalid email or password.",
+        description: (error as Error).message || "Invalid email or password.",
         variant: "destructive",
       });
     } finally {

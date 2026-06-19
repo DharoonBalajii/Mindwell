@@ -20,13 +20,13 @@ serve(async (req) => {
       throw new Error('Conversation ID is required');
     }
 
-    // @ts-ignore Deno global available
+    // @ts-expect-error Deno global available
     const GEMINI_API_KEY = (globalThis.Deno ?? Deno).env.get('GEMINI_API_KEY');
-    // @ts-ignore Deno global available
-    const GEMINI_MODEL = ((globalThis as any).Deno ?? Deno).env.get('GEMINI_MODEL') || 'gemini-pro';
-    // @ts-ignore Deno global available
+    // @ts-expect-error Deno global available
+    const GEMINI_MODEL = (globalThis.Deno ?? Deno).env.get('GEMINI_MODEL') || 'gemini-pro';
+    // @ts-expect-error Deno global available
     const SUPABASE_URL = (globalThis.Deno ?? Deno).env.get('SUPABASE_URL');
-    // @ts-ignore Deno global available
+    // @ts-expect-error Deno global available
     const SUPABASE_SERVICE_ROLE_KEY = (globalThis.Deno ?? Deno).env.get('SUPABASE_SERVICE_ROLE_KEY');
 
     if (!GEMINI_API_KEY) {

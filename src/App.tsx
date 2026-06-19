@@ -34,8 +34,8 @@ const App = () => {
         }
 
         console.warn('Profile missing; attempting to create a new one for user:', user.id, error?.message);
-        const inferredRole = (user.user_metadata as any)?.role || 'student';
-        const inferredFullName = (user.user_metadata as any)?.full_name || user.email?.split('@')[0] || 'User';
+        const inferredRole = (user.user_metadata as { role?: string })?.role || 'student';
+        const inferredFullName = (user.user_metadata as { full_name?: string })?.full_name || user.email?.split('@')[0] || 'User';
         const { data: createdProfile, error: createError } = await supabase
           .from('profiles')
           .insert({
@@ -51,7 +51,7 @@ const App = () => {
             setUserRole(createdProfile.role);
             return;
         }
-        if (createError && (createError as any).code === '23505') {
+        if (createError && (createError as { code?: string }).code === '23505') {
           // Race: another insert succeeded; refetch
           const { data: refetched } = await supabase
             .from('profiles')

@@ -96,7 +96,7 @@ const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ user, onSignOut }) 
 
       setReports(data || []);
       calculateStats(data || []);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error fetching reports:', error);
       toast({
         title: "Error",

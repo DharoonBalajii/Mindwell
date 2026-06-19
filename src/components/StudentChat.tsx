@@ -67,7 +67,7 @@ const StudentChat: React.FC<StudentChatProps> = ({ user, onSignOut }) => {
       };
       setMessages([welcomeMessage]);
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error starting conversation:', error);
       toast({
         title: "Error",
@@ -113,7 +113,7 @@ const StudentChat: React.FC<StudentChatProps> = ({ user, onSignOut }) => {
         throw new Error(data.error || 'Failed to get response');
       }
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error sending message:', error);
       toast({
         title: "Error",
@@ -158,7 +158,7 @@ const StudentChat: React.FC<StudentChatProps> = ({ user, onSignOut }) => {
         description: "Thank you for using MindWell. Your session has been saved securely.",
       });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error ending session:', error);
       toast({
         title: "Error",

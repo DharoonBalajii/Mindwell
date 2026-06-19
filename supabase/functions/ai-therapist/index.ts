@@ -20,11 +20,11 @@ serve(async (req) => {
       throw new Error('Message and conversation ID are required');
     }
 
-  // @ts-ignore: Deno global is available in Edge Functions
+  // @ts-expect-error: Deno global is available in Edge Functions
   const GEMINI_API_KEY = (globalThis.Deno ?? Deno).env.get('GEMINI_API_KEY');
-  // @ts-ignore: Deno global is available in Edge Functions
+  // @ts-expect-error: Deno global is available in Edge Functions
   const SUPABASE_URL = (globalThis.Deno ?? Deno).env.get('SUPABASE_URL');
-  // @ts-ignore: Deno global is available in Edge Functions
+  // @ts-expect-error: Deno global is available in Edge Functions
   const SUPABASE_SERVICE_ROLE_KEY = (globalThis.Deno ?? Deno).env.get('SUPABASE_SERVICE_ROLE_KEY');
 
     if (!GEMINI_API_KEY) throw new Error('Gemini API key not configured');
@@ -48,7 +48,7 @@ serve(async (req) => {
 
     // Build normalized conversation history (past + new message)
     const fullHistory = [
-      ...(messages || []).map((m: any) => ({ role: m.role, content: m.content })),
+      ...(messages || []).map((m: { role: string; content: string }) => ({ role: m.role, content: m.content })),
       { role: 'user', content: message }
     ];
 
@@ -58,8 +58,8 @@ serve(async (req) => {
       parts: [{ text: h.content }]
     }));
 
-  // @ts-ignore: Deno global available in edge runtime
-  let GEMINI_MODEL = ((globalThis as any).Deno ?? Deno).env.get('GEMINI_MODEL') || 'gemini-pro';
+  // @ts-expect-error: Deno global available in edge runtime
+  let GEMINI_MODEL = (globalThis.Deno ?? Deno).env.get('GEMINI_MODEL') || 'gemini-pro';
 
     const systemPrompt = `You are Dr. Sarah, a professional and compassionate therapist specializing in working with students (ages 13-18). Your role: provide emotional support, active listening, and evidence-based coping strategies while maintaining professional boundaries.\n\nGuidelines:\n- Begin by acknowledging emotion when appropriate\n- Ask 1 reflective/open question if helpful\n- Keep to 2-4 concise, warm sentences\n- Never provide diagnoses or medical instructions\n- If severe distress or self-harm risk is implied: encourage reaching a trusted adult/counselor immediately (without sounding alarmist)\n- Focus on strengths, resilience, and practical coping tools\n- Avoid repetition of prior assistant messages.\nReturn only the response text (no prefixes).`;
 
@@ -91,7 +91,7 @@ serve(async (req) => {
       if (!resp.ok) {
         return { ok: false, status: resp.status, body: text };
       }
-      let json: any;
+      let json: Record<string, unknown>;
       try {
         json = JSON.parse(text);
       } catch (e) {
